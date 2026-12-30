@@ -9,7 +9,6 @@ import kotlinx.html.h3
 import kotlinx.html.head
 import kotlinx.html.header
 import kotlinx.html.id
-import kotlinx.html.img
 import kotlinx.html.link
 import kotlinx.html.meta
 import kotlinx.html.title
@@ -51,8 +50,15 @@ fun HTML.contact() {
                 br {}
                 br {}
                 +"""
-                    My email is an image because of bots that scrape the internet for 
-                    addresses to put on spam lists.
+                    I used to share my email here in the form of an image, but I'm pretty sure
+                    bots are scraping that now, too. 
+                """
+                    .trimIndent()
+                br {}
+                br {}
+                +"""
+                    Admittedly, I am not on Twitter or LinkedIn basically ever, so I probably
+                    won't see your message.
                 """
                     .trimIndent()
                 br {}
@@ -64,10 +70,6 @@ fun HTML.contact() {
                 """
                     .trimIndent()
             }
-        }
-        img(src = "/static/img/email.jpg") {
-            id = "email"
-            alt = "ah dumb at ah dumb kew per dawt ess aytch"
         }
     }
 }

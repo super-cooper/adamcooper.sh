@@ -8,6 +8,7 @@ import io.ktor.server.cio.EngineMain
 import io.ktor.server.html.respondHtml
 import io.ktor.server.http.content.staticResources
 import io.ktor.server.plugins.calllogging.CallLogging
+import io.ktor.server.response.respondText
 import io.ktor.server.routing.application
 import io.ktor.server.routing.get
 import io.ktor.server.routing.route
@@ -15,6 +16,7 @@ import io.ktor.server.routing.routing
 import kotlinx.css.CssBuilder
 import kotlinx.html.HTML
 import sh.adamcooper.apps.wordle.wordleApp
+import sh.adamcooper.infrastructure.Robots
 import sh.adamcooper.static.about
 import sh.adamcooper.static.contact
 import sh.adamcooper.static.globalStyle
@@ -42,5 +44,6 @@ fun Application.module() {
             staticResources("/", "static")
         }
         staticResources("/", "text")
+        get("/robots.txt") { this.call.respondText(Robots.robotsTXT) }
     }
 }
