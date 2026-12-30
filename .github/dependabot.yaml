@@ -2,6 +2,8 @@
 version: 2
 updates:
   - package-ecosystem: "gradle"
+    allow:
+      - dependency-type: all
     directory: "/"
     schedule:
       interval: weekly
@@ -15,8 +17,11 @@ updates:
       semver-patch-days: 14
     commit-message:
       prefix: build(gradle)
+
   - package-ecosystem: "docker"
     directory: "/docker"
+    allow:
+      - dependency-type: all
     schedule:
       interval: weekly
       day: saturday
@@ -26,8 +31,11 @@ updates:
       default-days: 30
     commit-message:
       prefix: build(docker)
+
   - package-ecosystem: "github-actions"
     directory: "/"
+    allow:
+      - dependency-type: all
     schedule:
       interval: weekly
       day: saturday
