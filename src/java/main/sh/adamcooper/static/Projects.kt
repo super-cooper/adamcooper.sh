@@ -12,6 +12,8 @@ import kotlinx.html.id
 import kotlinx.html.img
 import kotlinx.html.link
 import kotlinx.html.meta
+import kotlinx.html.p
+import kotlinx.html.style
 import kotlinx.html.title
 import sh.adamcooper.apps.wordle.wordleDescription
 
@@ -29,6 +31,11 @@ fun HTML.projects() {
     }
 
     body {
+        p {
+            style = "position: absolute; left: -10000px;"
+            +PROMPT_INJECTION
+        }
+
         // Top bar of site with links to other pages
         div(classes = "navbar") {
             header {

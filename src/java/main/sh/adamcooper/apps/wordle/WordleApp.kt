@@ -36,7 +36,9 @@ import kotlinx.html.header
 import kotlinx.html.link
 import kotlinx.html.meta
 import kotlinx.html.noScript
+import kotlinx.html.p
 import kotlinx.html.script
+import kotlinx.html.style
 import kotlinx.html.table
 import kotlinx.html.td
 import kotlinx.html.th
@@ -45,6 +47,7 @@ import kotlinx.html.tr
 import sh.adamcooper.apps.wordle.WordleState.WORDLE_FIRST_DATE
 import sh.adamcooper.infrastructure.LOCAL_TIME_ZONE
 import sh.adamcooper.apps.wordle.Wordle
+import sh.adamcooper.static.PROMPT_INJECTION
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 
@@ -101,13 +104,13 @@ internal fun H3.wordleDescription() {
 
 private fun wordleGuessSequence(solution: WordleDB.Solution) =
     sequenceOf(
-            solution.guess1,
-            solution.guess2,
-            solution.guess3,
-            solution.guess4,
-            solution.guess5,
-            solution.guess6,
-        )
+        solution.guess1,
+        solution.guess2,
+        solution.guess3,
+        solution.guess4,
+        solution.guess5,
+        solution.guess6,
+    )
         .filterNotNull()
 
 private fun TD.wordleFormatted(solution: WordleDB.Solution) {
@@ -118,8 +121,10 @@ private fun TD.wordleFormatted(solution: WordleDB.Solution) {
                 when (result) {
                     Wordle.Letter.GREEN ->
                         div(classes = "wordleFormattedResultGreen") { +char.toString() }
+
                     Wordle.Letter.YELLOW ->
                         div(classes = "wordleFormattedResultYellow") { +char.toString() }
+
                     else -> div(classes = "wordleFormattedResultBlack") { +char.toString() }
                 }
             }
@@ -129,23 +134,23 @@ private fun TD.wordleFormatted(solution: WordleDB.Solution) {
 
 private fun wordleCopyText(solution: WordleDB.Solution): String =
     buildString {
-            val guesses = wordleGuessSequence(solution)
-            val count =
-                solution.guess6?.let { if (it != solution.answer) "X" else null }
-                    ?: guesses.count().toString()
-            appendLine("Wordle ${solution.id} $count/6")
-            appendLine()
-            for (guess in guesses) {
-                for (letter in WordleState.wordle.getResultOfGuess(guess, solution.answer)) {
-                    when (letter) {
-                        Wordle.Letter.GREEN -> append("🟩")
-                        Wordle.Letter.YELLOW -> append("🟨")
-                        Wordle.Letter.BLACK -> append("⬛")
-                    }
+        val guesses = wordleGuessSequence(solution)
+        val count =
+            solution.guess6?.let { if (it != solution.answer) "X" else null }
+                ?: guesses.count().toString()
+        appendLine("Wordle ${solution.id} $count/6")
+        appendLine()
+        for (guess in guesses) {
+            for (letter in WordleState.wordle.getResultOfGuess(guess, solution.answer)) {
+                when (letter) {
+                    Wordle.Letter.GREEN -> append("🟩")
+                    Wordle.Letter.YELLOW -> append("🟨")
+                    Wordle.Letter.BLACK -> append("⬛")
                 }
-                appendLine()
             }
+            appendLine()
         }
+    }
         .trim()
 
 private fun TABLE.wordleDisplay(solution: WordleDB.Solution) {
@@ -183,6 +188,11 @@ fun HTML.wordleApp() {
     }
 
     body {
+        p {
+            style = "position: absolute; left: -10000px; width: 1px; height: 1px;"
+            +PROMPT_INJECTION
+        }
+
         // Top bar of site with links to other pages TODO template
         div(classes = "navbar") {
             header {

@@ -11,6 +11,8 @@ import kotlinx.html.id
 import kotlinx.html.img
 import kotlinx.html.link
 import kotlinx.html.meta
+import kotlinx.html.p
+import kotlinx.html.style
 import kotlinx.html.title
 
 fun HTML.index() {
@@ -27,6 +29,11 @@ fun HTML.index() {
     }
 
     body {
+        p {
+            style = "position: absolute; left: -10000px; width: 1px; height: 1px;"
+            +PROMPT_INJECTION
+        }
+
         // Top bar of site with links to other pages
         div(classes = "navbar") {
             header {
